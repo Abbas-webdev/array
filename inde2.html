@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <a href="index.html">1ci Task</a> <br>
+    <a href="inde2.html">2-ci Task</a>
+
+    <h2>[3, 8, -2, 5, 10, -7, 0]</h2>
+    <button onclick="hesabla()">OK</button>
+    <h3 id="q"></h3>
+    <hr>
+    <h2>[4, 1, 9, 2, 5, 0, -3]</h2>
+    <button onclick="rever()">OK</button>
+    <h3 id="w"></h3>
+
+    <hr>
+
+    <h3 id="e"></h3>
+    <input type="text" id="r">
+    <button onclick="add()">Ad daxil et </button>
+    <button onclick="romove()">Ad sil</button>
+    <hr>
+
+    <h3 id="t"></h3>
+    <input type="text" id="y">
+    <button onclick="addon()">Qabaga ad elave et </button>
+    <button onclick="romoveon()">onden ad sil</button>
+    <hr>
+    <h4>Dövr (for) ilə ən böyük ədədi tap və ekrana yaz.</h4>
+    <button onclick="largnum()">OK</button>
+    <h3 id="u"></h3>
+    <h3 id="i"></h3>
+    <hr>
+    <script>
+        let q = document.getElementById('q')
+        let w = document.getElementById('w')
+        let e = document.getElementById('e')
+        let r = document.getElementById('r')
+        let t = document.getElementById('t')
+        let y = document.getElementById('y')
+        let u = document.getElementById('u')
+        let i = document.getElementById('i')
+
+        let arr = [3, 8, -2, 5, 10, -7, 0]
+        let arr1 = [4, 1, 9, 2, 5, 0, -3]
+        let arr2 = ["Ali", "Leyla", "Rauf"]
+        let arr3 = [12, 3, 45, 6, 9, 22, 10]
+        u.innerHTML = arr3.join(', ')
+
+        function hesabla() {
+            let menfiSay = 0
+            let musbetCem = 0
+
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] < 0) {
+                    menfiSay++
+                } else if (arr[i] > 0) {
+                    musbetCem += arr[i]
+                }
+            }
+            q.innerHTML = `Mənfi ədədlərin sayı: ${menfiSay} <br> Müsbət ədədlərin cəmi: ${musbetCem} `
+        }
+
+        function rever() {
+            arr1.sort((a, b) => a - b)
+            let artan = arr1.join(', ')
+            arr1.reverse()
+            let azalan = arr1.join(', ')
+
+
+            w.innerHTML = `<b>Artan duzulus</b> ${artan}<br>
+                            <b>Tersine cevrilib azalan </b> ${azalan}`
+
+        }
+
+        function add() {
+            arr2.push(r.value)
+            e.innerHTML = arr2.join(', ')
+
+        }
+        function romove() {
+            arr2.pop()
+            e.innerHTML = arr2.join(', ')
+        }
+
+        e.innerHTML = arr2.join(', ')
+
+        function addon(){
+            arr2.unshift(y.value)
+            t.innerHTML = arr2.join(', ')
+
+        }
+        function romoveon(){
+            arr2.shift()
+            t.innerHTML = arr2.join(', ')
+        }
+        t.innerHTML = arr2.join(', ')
+        let boyukeded = arr3[0]
+
+        function largnum(){
+            for(let i =0; i<arr3.length; i++){
+                if(arr3[i]> boyukeded){
+                    boyukeded=arr3[i]
+                }
+            }
+            i.innerHTML=`bu arrayda boyuk eded ${boyukeded}`
+
+        }
+
+    </script>
+</body>
+
+</html>

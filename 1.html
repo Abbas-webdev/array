@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="n">
+    <button onclick="add()">OK</button>
+    <h3 id="l"></h3>
+
+    <script>
+        let n = document.getElementById('n')
+        let l = document.getElementById('l')
+        let arr1 = ['Salam']
+
+        function add() {
+            arr1.push(n.value)     // axıra əlavə edir
+            arr1.unshift(n.value)  // əvvələ əlavə edir
+            l.innerHTML = arr1.join(', ')
+        }
+    </script>
+     
+    <!-- <script>
+        let n = document.getElementById('n')
+        let l = document.getElementById('l')
+        let arr1 = ['Salam']
+        function add() {
+            let yaz = arr1.push(n.value)
+            let yaz1 = arr1.unshift(n.value)
+            l.innerHTML = yaz + yaz1
+        }
+    </script> -->
+</body>
+
+</html>

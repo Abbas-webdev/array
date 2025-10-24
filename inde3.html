@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h4 id="b"></h4>
+    <button onclick="hesabla()">OK</button>
+    <h3 id="a"></h3>
+
+
+    <script>
+        let a = document.getElementById('a')
+        let arr = ["Ali", "Leyla", "Rauf", "Leyla", "Nigar", "Ali"]
+        b.innerHTML = arr.join(', ')
+        let kod = ''
+        function hesabla() {
+            let saylar = {}   // Hər adın sayını saxlamaq üçün boş obyekt
+
+            // 1. Adları sayırıq
+            for (let i = 0; i < arr.length; i++) {
+                let ad = arr[i]
+                saylar[ad] = (saylar[ad] || 0) + 1
+            }
+
+            // 2. Nəticəni ekrana yazırıq
+            let kod = ''
+            for (let ad in saylar) {
+                kod += `${ad} → ${saylar[ad]} dəfə <br>`
+            }
+
+            a.innerHTML = kod
+        }
+    </script>
+
+</body>
+
+</html>

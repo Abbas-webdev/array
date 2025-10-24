@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+       <a href="index.html">1ci hisse</a> <br>
+     <a href="inde2.html">2-ci hisse</a>
+     <hr>
+    <h3 id="m"></h3>
+
+    <hr>
+    <input type="text" id="n">
+    <button onclick="add()">OK</button>
+    <h3 id="l"></h3>
+    <hr>
+    <button onclick="sirala()">OK</button>
+    <h2>-5, 12, -2, 0, 8, -9, 3</h2>
+    <h3 id="t"></h3>
+    <h3 id="v"></h3>
+
+    
+    <script>
+
+        let m = document.getElementById('m')
+        let n = document.getElementById('n')
+        let l = document.getElementById('l')
+        let t = document.getElementById('t')
+        let v = document.getElementById('v')
+        kod = ''
+        let arr = ['Emma', 'Liam', 'Olivia', 'Noah', 'Ava', 'William', 'Sophia', 'Jackson']
+        let arr1 = ['Salam']
+        let arr2 = [-5, 12, -2, 0, 8, -9, 3]
+        let arr3 = [-5, 12, -2, 0, 8, -9, 3]
+        hesabla()
+
+        function hesabla() {
+            for (let i = 0; i < arr.length; i++) {
+                kod += `${i} ve  ${arr[0 + i]} <br>`
+            }
+            m.innerHTML = kod
+        }
+        add()
+        function add() {
+            arr1.push(n.value)     
+            arr1.unshift(n.value) 
+            l.innerHTML = arr1.join(', ')
+        }
+
+        // function sirala() {
+        //     arr2.sort((a, b) => a - b)
+        //     t.innerHTML = arr2.join(', ')
+
+        // }
+
+
+
+        function sirala() {
+            arr2.sort(function (a, b) {
+                return a - b
+            })
+            arr3.sort((a,b)=> b-a)
+            t.innerHTML = arr2.join(', ')
+            v.innerHTML = arr3.join(', ')
+
+        }
+
+    </script>
+</body>
+
+</html>
